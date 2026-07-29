@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/broadsheet-35050faa-f081-4f27-a377-f4906d8b3096/styles.css">
+  <script src="_ds/broadsheet-35050faa-f081-4f27-a377-f4906d8b3096/_ds_bundle.js"></script>
+  <style>
+    :root {
+      --color-primary: #2d5016;
+      --color-secondary: #8b6f47;
+      --color-accent: #2d5016;
+      --color-accent-2: #8b6f47;
+      --color-text: #1a1a1a;
+      --color-bg: #f9f7f4;
+    }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; text-wrap: pretty; background: var(--color-bg); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px); }
+    .nav { padding-inline: max(var(--edge, 20px), calc((100% - 1200px) / 2 + var(--edge, 20px))); background: white; border-bottom: 1px solid #e8e8e8; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(20px, 5vw, 72px); }
+    .nav-brand { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--color-primary); letter-spacing: -0.01em; }
+    .nav a { font-size: 14px; color: var(--color-text); text-decoration: none; margin-left: 2rem; transition: color 0.2s; }
+    .nav a:hover { color: var(--color-primary); }
+    .nav button { background: var(--color-primary); color: white; border: none; padding: 0.5rem 1.5rem; font-size: 14px; border-radius: 2px; cursor: pointer; }
+    .nav button:hover { background: #1f3a0f; }
+    
+    .hero { padding: 4rem clamp(20px, 5vw, 72px) 3rem; background: white; }
+    .display { font-family: var(--font-heading); font-weight: 700; font-size: clamp(42px, 6vw, 72px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1.5rem 0; color: var(--color-primary); }
+    .hero-sub { font-size: 18px; line-height: 1.6; max-width: 60ch; color: #555; margin-bottom: 2rem; }
+    .cta-group { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+    .btn { padding: 0.75rem 2rem; font-size: 15px; border: none; border-radius: 2px; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; font-weight: 500; }
+    .btn-primary { background: var(--color-primary); color: white; }
+    .btn-primary:hover { background: #1f3a0f; }
+    .btn-secondary { background: white; color: var(--color-primary); border: 2px solid var(--color-primary); }
+    .btn-secondary:hover { background: #f0f0f0; }
+    
+    .section { padding: 3.5rem clamp(20px, 5vw, 72px); background: white; margin-top: 2rem; }
+    .kicker { display: block; font-size: 13px; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 1rem; font-weight: 600; }
+    .section-title { font-family: var(--font-heading); font-weight: 700; font-size: 36px; line-height: 1.2; margin: 0 0 2rem 0; color: var(--color-primary); }
+    
+    .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .service-card { padding: 1.5rem; background: #f9f7f4; border-radius: 2px; }
+    .service-card h3 { font-family: var(--font-heading); font-size: 18px; color: var(--color-primary); margin: 0 0 0.75rem 0; }
+    .service-card p { font-size: 15px; line-height: 1.6; color: #555; margin: 0; }
+    
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 2rem; }
+    .about-text p { font-size: 16px; line-height: 1.7; color: #555; margin-bottom: 1.5rem; }
+    .about-text strong { color: var(--color-primary); font-weight: 600; }
+    .about-image { border-radius: 2px; overflow: hidden; aspect-ratio: 3/2; }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .gallery-item { aspect-ratio: 4/3; border-radius: 2px; overflow: hidden; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .areas { margin-top: 2rem; }
+    .area-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .area-item { font-size: 15px; padding: 1rem; background: #f9f7f4; border-left: 3px solid var(--color-secondary); }
+    
+    .close { padding: 3rem clamp(20px, 5vw, 72px); background: var(--color-primary); color: white; }
+    .close h3 { font-family: var(--font-heading); font-size: 32px; margin: 0 0 1rem 0; }
+    .close p { font-size: 16px; line-height: 1.7; margin-bottom: 2rem; max-width: 60ch; }
+    
+    .form-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .form-group input { flex: 1; min-width: 200px; padding: 0.75rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 2px; font-size: 15px; background: rgba(255,255,255,0.1); color: white; }
+    .form-group input::placeholder { color: rgba(255,255,255,0.7); }
+    .form-group button { background: white; color: var(--color-primary); padding: 0.75rem 2rem; font-size: 15px; border: none; border-radius: 2px; cursor: pointer; font-weight: 600; }
+    .form-group button:hover { background: #f0f0f0; }
+    
+    .contact-info { font-size: 15px; line-height: 1.8; margin-top: 2rem; }
+    .contact-info strong { display: block; margin-bottom: 0.5rem; }
+    
+    footer { background: #1a1a1a; color: white; padding: 2rem clamp(20px, 5vw, 72px); font-size: 13px; text-align: center; }
+    
+    @media (max-width: 768px) {
+      .nav { flex-direction: column; gap: 1rem; }
+      .nav a { margin-left: 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .display { font-size: 36px; }
+    }
+  </style>
+</helmet>
+
+<nav class="nav">
+  <img src="uploads/1000022695.png" alt="C & F Insulation" style="height: 50px; width: auto;" />
+  <div style="display: flex; gap: 2rem; align-items: center; flex: 1; justify-content: flex-end;">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button type="button">Call (360) 681-0480</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero" style="background: linear-gradient(135deg, rgba(45, 80, 22, 0.75) 0%, rgba(139, 111, 71, 0.7) 100%), url('uploads/uuid=7ECC30E0-B851-47C2-AA08-49AF783041D0&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg') center/cover no-repeat; color: white; min-height: 500px; display: flex; flex-direction: column; justify-content: center;">
+    <h1 class="display" style="color: white;">Making Your Life<br/>a Little Warmer</h1>
+    <p class="hero-sub" style="color: rgba(255,255,255,0.95); max-width: 50ch;">Since 1987, C & F Insulation has been the trusted expert for residential and commercial insulation across the Olympic Peninsula. Professional service. Honest pricing. Excellence every time.</p>
+    <div class="cta-group">
+      <button type="button" class="btn btn-primary">Request Free Estimate</button>
+      <button type="button" class="btn btn-secondary" style="background: white; color: var(--color-primary);">View Our Services</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">Why Choose Us</span>
+    <h2 class="section-title">Trusted Since 1987</h2>
+    <div class="three-col">
+      <div class="service-card">
+        <h3>37+ Years of Excellence</h3>
+        <p>Founded in 1987, we've spent nearly four decades perfecting our craft and building lasting relationships with homeowners and businesses throughout Clallam, Kitsap, and Jefferson counties.</p>
+      </div>
+      <div class="service-card">
+        <h3>Quality Guaranteed</h3>
+        <p>Every job completed professionally with meticulous attention to detail. We stand behind our work and your satisfaction is our priority—not just a promise, it's our guarantee.</p>
+      </div>
+      <div class="service-card">
+        <h3>Expert Leadership</h3>
+        <p>Owner Josh Love brings 18+ years of hands-on experience directly in the field. You're getting expert guidance from someone who still works on every job we do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <span class="kicker">Our Services</span>
+    <h2 class="section-title">Comprehensive Insulation Solutions</h2>
+    <div class="three-col">
+      <div class="service-card">
+        <h3>Air Sealing</h3>
+        <p>Seal cracks and air leaks with precision caulking and foam application to eliminate drafts and reduce energy waste.</p>
+      </div>
+      <div class="service-card">
+        <h3>Fiberglass Batts</h3>
+        <p>Traditional and modern fiberglass insulation with or without vapor barriers, customized for your wall and ceiling cavities.</p>
+      </div>
+      <div class="service-card">
+        <h3>Spray Foam</h3>
+        <p>Low-GWP closed-cell polyurethane foam for superior thermal performance and air sealing in new construction and retrofits.</p>
+      </div>
+      <div class="service-card">
+        <h3>Blow-in-Blanket (BIB)</h3>
+        <p>Specialized netting system for perfect cavity fill—no settling, no gaps, custom-fit insulation every time.</p>
+      </div>
+      <div class="service-card">
+        <h3>Metal Building Insulation</h3>
+        <p>Professional installation for agricultural, commercial, and industrial metal structures of any size.</p>
+      </div>
+      <div class="service-card">
+        <h3>Removal Services</h3>
+        <p>Safe removal and disposal of old or damaged insulation from attics, walls, floors and more—preparing your space for modern efficiency upgrades.</p>
+      </div>
+      <div class="service-card">
+        <h3>Mold Remediation</h3>
+        <p>Professional mold assessment and remediation services to protect your home's health and integrity.</p>
+      </div>
+      <div class="service-card">
+        <h3>Insulation Materials</h3>
+        <p>We also sell premium insulation materials. Whether you're a contractor or DIY enthusiast, we've got what you need.</p>
+      </div>
+      <div class="service-card">
+        <h3>Rockwood & Specialty Insulation</h3>
+        <p>Premium rockwool and specialty insulation solutions for enhanced fire resistance and performance. Just ask us about your specific needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <span class="kicker">About C & F</span>
+    <h2 class="section-title">Built on Honesty & Dependability</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Since 1987, C & F Insulation has been the go-to expert for insulation services across the Olympic Peninsula. Our owner, <strong>Josh Love</strong>, has over 18 years of hands-on field experience, working directly with customers to ensure every job meets our high standards.</p>
+        <p>We believe in doing the job <strong>the right way</strong>—not just the quick way. That means taking time to understand your needs, recommending honest solutions, and delivering professional work that makes a real difference in comfort and energy efficiency.</p>
+        <p>Whether you're upgrading your home, improving a commercial building, or insulating a metal structure, you can count on C & F to go the extra mile for your satisfaction.</p>
+      </div>
+      <div class="about-image">
+        <img src="uploads/uuid=B9B9C48F-1110-4A43-8DF3-B46AF2C82642&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Insulation installation work" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">Past Projects</span>
+    <h2 class="section-title">Quality Work You Can See</h2>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="uploads/uuid=5F328F78-00B2-4050-B981-57D98E44CCCD&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Insulation installation" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/uuid=6D0ADC7B-44D4-41FD-9D64-4407CAA16452&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Spray foam application" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/uuid=6F308201-806D-4B72-8BEC-4BC3223B0045&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Attic insulation" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/uuid=7ECC30E0-B851-47C2-AA08-49AF783041D0&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Commercial project" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/uuid=9A76E44A-C961-4BF2-80C5-FB358A2E68E5&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Metal building insulation" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/uuid=860B4996-5B6F-4784-9A4E-B494ED39A48E&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg" alt="Installation details" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">Service Area</span>
+    <h2 class="section-title">Proudly Serving the Olympic Peninsula</h2>
+    <p style="font-size: 16px; color: #555; margin-bottom: 2rem;">We serve Clallam, Kitsap, and Jefferson counties, including Port Angeles, Sequim, Port Townsend, Poulsbo, Bainbridge Island, and surrounding communities.</p>
+    <div class="area-list">
+      <div class="area-item"><strong>Clallam County</strong><br/>Port Angeles, Sequim, Forks, Neah Bay, Clallam Bay, Sekiu</div>
+      <div class="area-item"><strong>Kitsap County</strong><br/>Poulsbo, Bainbridge Island, Silverdale</div>
+      <div class="area-item"><strong>Jefferson County</strong><br/>Port Townsend, Port Ludlow, Port Hadlock, Chimacum, Quilcene</div>
+      <div class="area-item"><strong>Also Serving</strong><br/>Kingston, Marrowstone Island, Indian Island, Indianola</div>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <h3>Schedule Your Free Estimate Today</h3>
+    <p>Get professional advice and a transparent quote. No pressure, just honest insulation expertise.</p>
+    <div class="form-group">
+      <input type="email" placeholder="your@email.com" />
+      <button type="button">Request Estimate</button>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
+      <div class="contact-info">
+        <strong>Physical Address</strong>
+        258315 US 101<br/>Sequim, WA 98382
+        <br/><br/>
+        <strong>Mailing Address</strong>
+        P.O. Box 2197<br/>Port Angeles, WA 98362
+      </div>
+      <div class="contact-info">
+        <strong>Phone</strong>
+        (360) 681-0480
+        <br/><br/>
+        <strong>Email</strong>
+        sales@candfinsulation.com
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>&copy; 2026 C & F Insulation. All rights reserved. | Making your life a little warmer. | <a href="https://figfernstudio.com" style="color: white; text-decoration: none;">Built by Fig Fern Studio</a></p>
+</footer>
+</x-dc>
+</body>
+</html>
