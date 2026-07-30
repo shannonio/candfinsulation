@@ -15,18 +15,18 @@
 <meta property="og:title" content="C & F Insulation | Making Your Life a Little Warmer">
 <meta property="og:description" content="Serving Clallam, Kitsap & Jefferson counties since 1987. Air sealing, spray foam, batt/blow-in, metal buildings & mold remediation. Call (360) 681-0480.">
 <meta property="og:url" content="https://candfinsulation.com/">
-<meta property="og:image" content="https://candfinsulation.com/uploads/uuid=7ECC30E0-B851-47C2-AA08-49AF783041D0&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg">
-<meta property="og:image:width" content="2048">
-<meta property="og:image:height" content="1536">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="C & F Insulation jobsite photo, Olympic Peninsula, WA">
+<meta property="og:image" content="https://candfinsulation.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="C & F Insulation logo">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="C & F Insulation | Making Your Life a Little Warmer">
 <meta name="twitter:description" content="Trusted Olympic Peninsula insulation contractor since 1987. Air sealing, spray foam, batt & blow-in insulation, and more. (360) 681-0480.">
-<meta name="twitter:image" content="https://candfinsulation.com/uploads/uuid=7ECC30E0-B851-47C2-AA08-49AF783041D0&code=001&library=3&type=1&mode=1&loc=true&cap=true.jpeg">
+<meta name="twitter:image" content="https://candfinsulation.com/og-image.png">
 
 <!-- Favicon -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -58,14 +58,14 @@
     .nav-brand { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--color-primary); letter-spacing: -0.01em; }
     .nav a { font-size: 14px; color: var(--color-text); text-decoration: none; margin-left: 2rem; transition: color 0.2s; }
     .nav a:hover { color: var(--color-primary); }
-    .nav button { background: var(--color-primary); color: white; border: none; padding: 0.5rem 1.5rem; font-size: 14px; border-radius: 2px; cursor: pointer; }
-    .nav button:hover { background: #1f3a0f; }
-    
+    .nav-call { display: inline-block; text-decoration: none; background: var(--color-primary); color: white; border: none; padding: 0.5rem 1.5rem; font-size: 14px; border-radius: 2px; cursor: pointer; }
+    .nav-call:hover { background: #1f3a0f; }
+
     .hero { padding: 4rem clamp(20px, 5vw, 72px) 3rem; background: white; }
     .display { font-family: var(--font-heading); font-weight: 700; font-size: clamp(42px, 6vw, 72px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1.5rem 0; color: var(--color-primary); }
     .hero-sub { font-size: 18px; line-height: 1.6; max-width: 60ch; color: #555; margin-bottom: 2rem; }
     .cta-group { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
-    .btn { padding: 0.75rem 2rem; font-size: 15px; border: none; border-radius: 2px; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; font-weight: 500; }
+    .btn { display: inline-block; text-decoration: none; text-align: center; padding: 0.75rem 2rem; font-size: 15px; border: none; border-radius: 2px; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; font-weight: 500; }
     .btn-primary { background: var(--color-primary); color: white; }
     .btn-primary:hover { background: #1f3a0f; }
     .btn-secondary { background: white; color: var(--color-primary); border: 2px solid var(--color-primary); }
@@ -106,6 +106,8 @@
     
     .contact-info { font-size: 15px; line-height: 1.8; margin-top: 2rem; }
     .contact-info strong { display: block; margin-bottom: 0.5rem; }
+    .contact-info a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.4); }
+    .contact-info a:hover { text-decoration-color: white; }
     
     footer { background: #1a1a1a; color: white; padding: 2rem clamp(20px, 5vw, 72px); font-size: 13px; text-align: center; }
     
@@ -124,7 +126,7 @@
     <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <button type="button">Call (360) 681-0480</button>
+    <a href="tel:+13606810480" class="nav-call">Call (360) 681-0480</a>
   </div>
 </nav>
 
@@ -133,8 +135,8 @@
     <h1 class="display" style="color: white;">Making Your Life<br/>a Little Warmer</h1>
     <p class="hero-sub" style="color: rgba(255,255,255,0.95); max-width: 50ch;">Since 1987, C & F Insulation has been the trusted expert for residential and commercial insulation across the Olympic Peninsula. Professional service. Honest pricing. Excellence every time.</p>
     <div class="cta-group">
-      <button type="button" class="btn btn-primary">Request Free Estimate</button>
-      <button type="button" class="btn btn-secondary" style="background: white; color: var(--color-primary);">View Our Services</button>
+      <a href="#contact" class="btn btn-primary">Request Free Estimate</a>
+      <a href="#services" class="btn btn-secondary" style="background: white; color: var(--color-primary);">View Our Services</a>
     </div>
   </section>
 
@@ -255,10 +257,10 @@
   <section class="close" id="contact">
     <h3>Schedule Your Free Estimate Today</h3>
     <p>Get professional advice and a transparent quote. No pressure, just honest insulation expertise.</p>
-    <div class="form-group">
-      <input type="email" placeholder="your@email.com" />
-      <button type="button">Request Estimate</button>
-    </div>
+    <form class="form-group" onsubmit="window.location.href='mailto:sales@candfinsulation.com?subject=' + encodeURIComponent('Free Estimate Request') + '&body=' + encodeURIComponent('Please contact me at: ' + this.email.value); return false;">
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <button type="submit">Request Estimate</button>
+    </form>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
       <div class="contact-info">
         <strong>Physical Address</strong>
@@ -269,10 +271,10 @@
       </div>
       <div class="contact-info">
         <strong>Phone</strong>
-        (360) 681-0480
+        <a href="tel:+13606810480">(360) 681-0480</a>
         <br/><br/>
         <strong>Email</strong>
-        sales@candfinsulation.com
+        <a href="mailto:sales@candfinsulation.com">sales@candfinsulation.com</a>
       </div>
     </div>
   </section>
