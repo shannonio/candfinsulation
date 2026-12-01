@@ -103,6 +103,31 @@
     .form-group input::placeholder { color: rgba(255,255,255,0.7); }
     .form-group button { background: white; color: var(--color-primary); padding: 0.75rem 2rem; font-size: 15px; border: none; border-radius: 2px; cursor: pointer; font-weight: 600; }
     .form-group button:hover { background: #f0f0f0; }
+    .estimate-form { margin-top: 2rem; max-width: 820px; }
+    .estimate-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .ef-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+    .ef-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .ef-full { grid-column: 1 / -1; }
+    .ef-field label, .ef-legend { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255,255,255,0.95); }
+    .ef-field input, .ef-field select, .ef-field textarea { width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; font: inherit; font-size: 15px; background: rgba(255,255,255,0.1); color: white; }
+    .ef-field select option { color: #1a1a1a; }
+    .ef-field textarea { resize: vertical; min-height: 110px; }
+    .ef-field input::placeholder, .ef-field textarea::placeholder { color: rgba(255,255,255,0.6); }
+    .ef-field input:focus, .ef-field select:focus, .ef-field textarea:focus { outline: 2px solid white; outline-offset: 1px; background: rgba(255,255,255,0.16); }
+    .ef-field.ef-invalid input { border-color: #ffd2c2; box-shadow: 0 0 0 1px #ffd2c2; }
+    .ef-radios { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .ef-radios label { font-weight: 400; font-size: 15px; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+    .ef-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .ef-actions button { background: white; color: var(--color-primary); padding: 0.85rem 2rem; font-size: 15px; border: none; border-radius: 3px; cursor: pointer; font-weight: 700; }
+    .ef-actions button:hover { background: #f0f0f0; }
+    .ef-actions button:disabled { opacity: 0.7; cursor: wait; }
+    .ef-note { font-size: 13px; color: rgba(255,255,255,0.8); }
+    .ef-status { margin: 1rem 0 0; min-height: 1.2em; color: white; }
+    .ef-status a, .ef-thanks a { color: white; }
+    .ef-thanks { margin-top: 2rem; max-width: 820px; padding: 1.5rem 1.75rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px; background: rgba(255,255,255,0.08); }
+    .ef-thanks strong { font-size: 20px; display: block; margin-bottom: 0.4rem; }
+    .ef-thanks p { margin: 0; }
+    @media (max-width: 640px) { .ef-grid { grid-template-columns: 1fr; } }
     
     .contact-info { font-size: 15px; line-height: 1.8; margin-top: 2rem; }
     .contact-info strong { display: block; margin-bottom: 0.5rem; }
@@ -261,13 +286,77 @@
   <section class="close" id="contact">
     <h3>Schedule Your Free Estimate Today</h3>
     <p>Get professional advice and a transparent quote. No pressure, just honest insulation expertise.</p>
-    <form class="form-group" name="estimate" method="POST" data-netlify="true" netlify-honeypot="company-website" id="estimate-form">
+    <form class="estimate-form" name="estimate" method="POST" data-netlify="true" netlify-honeypot="company-website" id="estimate-form" novalidate>
       <input type="hidden" name="form-name" value="estimate" />
-      <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px;" />
-      <input type="email" name="email" placeholder="your@email.com" required />
-      <button type="submit">Request Estimate</button>
-      <p id="estimate-status" role="status" style="flex-basis: 100%; margin: 0.75rem 0 0; color: white;"></p>
+      <input type="hidden" name="subject" value="New free estimate request" />
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company-website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div class="ef-grid">
+        <div class="ef-field">
+          <label for="ef-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="ef-name" type="text" name="name" autocomplete="name" data-required="1" />
+        </div>
+        <div class="ef-field">
+          <label for="ef-phone">Phone <span aria-hidden="true">*</span></label>
+          <input id="ef-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" data-required="1" />
+        </div>
+        <div class="ef-field">
+          <label for="ef-email">Email <span aria-hidden="true">*</span></label>
+          <input id="ef-email" type="email" name="email" autocomplete="email" data-required="1" />
+        </div>
+        <div class="ef-field">
+          <label for="ef-city">Project city or town</label>
+          <input id="ef-city" type="text" name="city" autocomplete="address-level2" placeholder="e.g. Sequim" />
+        </div>
+        <div class="ef-field">
+          <label for="ef-type">Property type</label>
+          <select id="ef-type" name="property_type">
+            <option value="">Select…</option>
+            <option>Residential – existing home</option>
+            <option>Residential – new construction</option>
+            <option>Commercial</option>
+            <option>Metal building / shop</option>
+          </select>
+        </div>
+        <div class="ef-field">
+          <label for="ef-service">Service needed</label>
+          <select id="ef-service" name="service">
+            <option value="">Select…</option>
+            <option>Air sealing</option>
+            <option>Fiberglass batts</option>
+            <option>Spray foam</option>
+            <option>Blow-in-blanket (BIB)</option>
+            <option>Metal building insulation</option>
+            <option>Insulation removal</option>
+            <option>Mold remediation</option>
+            <option>Rockwool / specialty insulation</option>
+            <option>Not sure – need advice</option>
+          </select>
+        </div>
+        <div class="ef-field ef-full">
+          <label for="ef-message">Project details</label>
+          <textarea id="ef-message" name="message" rows="4" placeholder="Tell us about the space (attic, crawl space, walls…), approximate size, and timing."></textarea>
+        </div>
+        <div class="ef-field ef-full">
+          <span class="ef-legend">Best way to reach you</span>
+          <div class="ef-radios">
+            <label><input type="radio" name="contact_preference" value="Phone" data-default="1" /> Phone</label>
+            <label><input type="radio" name="contact_preference" value="Text" /> Text</label>
+            <label><input type="radio" name="contact_preference" value="Email" /> Email</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ef-actions">
+        <button type="submit">Request My Free Estimate</button>
+        <span class="ef-note">We typically respond within one business day. Fields marked * are required.</span>
+      </div>
+      <p id="estimate-status" class="ef-status" role="status" aria-live="polite"></p>
     </form>
+    <div id="estimate-thanks" class="ef-thanks" style="display: none;" tabindex="-1">
+      <strong>Thank you, your request is in.</strong>
+      <p>We'll be in touch within one business day to set up your free estimate. Need us sooner? Call <a href="tel:+13606810480">(360) 681-0480</a>.</p>
+    </div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
       <div class="contact-info">
         <strong>Physical Address</strong>
@@ -312,32 +401,69 @@
     }, 700);
     history.replaceState(null, '', id);
     if (id === '#contact') {
-      var field = document.querySelector('#estimate-form input[name="email"]');
+      var field = document.querySelector('#estimate-form input[name="name"]');
       if (field) setTimeout(function () { field.focus({ preventScroll: true }); }, 500);
     }
   });
 
-  // Estimate form: submit to Netlify Forms without leaving the page.
+  // Default the contact preference to Phone (set here because the page template strips "checked").
+  function setDefaults(form) {
+    form.querySelectorAll('[data-default]').forEach(function (el) { el.checked = true; });
+  }
+  window.addEventListener('load', function () {
+    var ef = document.getElementById('estimate-form');
+    if (ef && !ef.querySelector('input[name="contact_preference"]:checked')) setDefaults(ef);
+  });
+
+  // Clear a field's error highlight as soon as the visitor edits it.
+  document.addEventListener('input', function (e) {
+    var f = e.target.closest && e.target.closest('.ef-field.ef-invalid');
+    if (f) { f.classList.remove('ef-invalid'); e.target.removeAttribute('aria-invalid'); }
+  });
+
+  // Estimate form: submit without leaving the page.
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (form.id !== 'estimate-form') return;
     e.preventDefault();
     var status = document.getElementById('estimate-status');
     var button = form.querySelector('button[type="submit"]');
+
+    // Check required fields and point to the first problem.
+    var firstBad = null;
+    form.querySelectorAll('[data-required]').forEach(function (input) {
+      var ok = input.value.trim() !== '' && input.checkValidity();
+      if (input.name === 'phone') ok = input.value.replace(/\D/g, '').length >= 10;
+      input.closest('.ef-field').classList.toggle('ef-invalid', !ok);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !firstBad) firstBad = input;
+    });
+    if (firstBad) {
+      status.textContent = 'Please add your name, a phone number, and a valid email so we can reach you.';
+      firstBad.focus();
+      return;
+    }
+
     button.disabled = true;
-    status.textContent = 'Sending…';
-    fetch('/', {
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    fetch(form.getAttribute('action') || '/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
       body: new URLSearchParams(new FormData(form)).toString()
     }).then(function (res) {
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      status.textContent = 'Thanks! We got your request and will be in touch soon.';
+      setDefaults(form);
+      form.style.display = 'none';
+      var thanks = document.getElementById('estimate-thanks');
+      thanks.style.display = 'block';
+      thanks.focus();
     }).catch(function () {
       status.innerHTML = 'Sorry, that didn\'t go through. Please call <a href="tel:+13606810480" style="color: white;">(360) 681-0480</a> or email <a href="mailto:sales@candfinsulation.com" style="color: white;">sales@candfinsulation.com</a>.';
     }).finally(function () {
       button.disabled = false;
+      button.textContent = 'Request My Free Estimate';
     });
   });
 </script>
